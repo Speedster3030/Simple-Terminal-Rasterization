@@ -6,7 +6,7 @@
 #include <math.h>
 #include <unistd.h>
 
-#include "buffer.c"
+#include "buffer.h"
 
 
 int main()
@@ -21,10 +21,13 @@ int main()
   POINT3D C3= {90,40,80,P};
   POINT3D C4= {-90,-40,50,P};
 
-  POINTARR* sld= bump(70,0,2,x,x,0,1,0);
+  POINTARR* sld= bump(40,0,2,x,x,0,1,-1);
+  POINTARR* sld2= bump(40,0,2,C2,C2,-1,-1,-1);
+  POINTARR* sld3= bump(40,0,2,C,C,1,-1,0);
+  //torus(20,50,x,x,1,1,1);
   //POINTARR* sld2= bu(20,28,C2,C2,-1,0,0);
 
-  POINTARR* shapes[1]= {sld};
+  POINTARR* shapes[3]= {sld,sld2,sld3};
 
   int i,k,ls= sizeof(shapes)/sizeof(shapes[0]),c=220;
 
@@ -66,7 +69,7 @@ int main()
       }
     }
 
-    usleep(50000);
+    usleep(20000);
     c--;
     printf("\033[H");
 
