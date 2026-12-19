@@ -3,11 +3,11 @@
 #ifndef BUFFER_H
 #define BUFFER_H
 
-#define ROWS 150
-#define COLS 100
+#define ROWS 200
+#define COLS 110
 #define PI 3.14
 
-char buffer[ROWS][COLS];
+extern char buffer[ROWS][COLS];
 
 
 typedef struct

@@ -6,6 +6,8 @@
 
 #include "buffer.h"
 
+char buffer[ROWS][COLS];
+
 
 POINT3D rotate_Z(POINT3D p, POINT3D c, int dir)
 {
